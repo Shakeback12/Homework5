@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Spinner -->
+    <div class="spinner-overlay" id="spinner">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Sticky Header -->
+    <header>
+        <h1>John Doe</h1>
+        <p>Web Developer</p>
+    </header>
+
+    <div class="container">
+        <!-- Nav Bar -->
+        <nav class="nav">
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#experience">Experience</a>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main main-container">
+            <section id="about">
+                <h2>About Me</h2>
+                <p>I'm a web developer passionate about creating responsive and user-friendly websites.</p>
+                <button class="download-btn">Download Resume</button>
+            </section>
+
+            <section id="skills">
+                <h2>Skills</h2>
+                <div class="skills">
+                    <div class="skill">
+                        <div class="icon">💻</div>
+                        <h3>HTML/CSS</h3>
+                    </div>
+                    <div class="skill">
+                        <div class="icon">⚡</div>
+                        <h3>JavaScript</h3>
+                    </div>
+                    <div class="skill">
+                        <div class="icon">⚛️</div>
+                        <h3>React</h3>
+                    </div>
+                </div>
+            </section>
+
+            <section id="projects">
+                <h2>Projects</h2>
+                <div class="project">
+                    <img src="https://via.placeholder.com/300x200/4A90E2/ffffff?text=Project+1" alt="Project 1">
+                    <h3>E-Commerce Site</h3>
+                    <p>Online shopping platform with React and Node.js.</p>
+                </div>
+                <div class="project">
+                    <img src="https://via.placeholder.com/300x200/E25D4A/ffffff?text=Project+2" alt="Project 2">
+                    <h3>Task Manager</h3>
+                    <p>Task management app with team collaboration.</p>
+                </div>
+            </section>
+
+            <section id="experience">
+                <h2>Experience</h2>
+                <div class="job">
+                    <h3>Senior Developer</h3>
+                    <p class="company">Tech Solutions Inc. | 2023 - Present</p>
+                    <p>Leading development team and building web applications.</p>
+                </div>
+                <div class="job">
+                    <h3>Web Developer</h3>
+                    <p class="company">Digital Co. | 2021 - 2023</p>
+                    <p>Developed client websites using modern technologies.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>© 2026 John Doe Portfolio</p>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('spinner').style.opacity = '0';
+                setTimeout(() => document.getElementById('spinner').style.display = 'none', 500);
+            }, 800);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; background: #f0f0f0; padding-top: 120px; padding-bottom: 70px; }
+
+/* SPINNER - BONUS */
+.spinner-overlay { position: fixed; inset: 0; background: #5a67d8; display: flex; justify-content: center; align-items: center; z-index: 9999; transition: opacity 0.5s; }
+.spinner { width: 50px; height: 50px; border: 4px solid rgba(255,255,255,0.3); border-top-color: #fff; border-radius: 50%; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* FIXED HEADER */
+header { position: fixed; top: 0; left: 0; width: 100%; background: #5a67d8; color: white; padding: 1rem; text-align: center; z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; flex-shrink: 0; }
+header h1 { font-size: 2rem; }
+
+/* FLEX CONTAINER & NAV */
+.container { display: flex; flex-direction: column; max-width: 1200px; margin: 1rem auto; gap: 1.5rem; padding: 0 1rem 1rem; }
+.nav { display: flex; flex-direction: row; justify-content: center; align-items: center; background: white; border-radius: 8px; overflow: hidden; }
+.nav a { padding: 0.9rem; color: #5a67d8; text-decoration: none; transition: all 0.3s; flex-grow: 1; display: flex; justify-content: center; align-items: center; text-align: center; }
+.nav a:hover { background: #5a67d8; color: white; }
+
+/* FLEX MAIN CONTAINER */
+.main-container { display: flex; flex-direction: column; flex-wrap: wrap; gap: 1.5rem; margin: 0.5rem 0; padding: 0.25rem; }
+.main-container section { flex-grow: 1; flex-shrink: 1; flex-basis: 280px; }
+section { background: white; padding: 2rem; border-radius: 8px; }
+section h2 { color: #5a67d8; margin-bottom: 1rem; border-bottom: 2px solid #5a67d8; padding-bottom: 0.5rem; }
+
+/* BUTTON TRANSITIONS */
+.download-btn { background: #5a67d8; color: white; border: none; padding: 0.8rem 2rem; font-size: 1rem; border-radius: 5px; cursor: pointer; margin-top: 1rem; transition: all 0.3s; }
+.download-btn:hover { background: #4c51bf; transform: translateY(-2px); box-shadow: 0 5px 15px rgba(90,103,216,0.4); border-radius: 20px; }
+
+/* SKILLS TRANSFORMS & TRANSITIONS */
+.skills { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1.5rem; }
+.skill:first-child { grid-column: span 2; }
+.skill { background: #f7fafc; padding: 1.5rem; border-radius: 8px; text-align: center; transition: all 0.3s; }
+.skill:hover { transform: scale(1.1) rotate(5deg); background: #5a67d8; color: white; box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+.skill:nth-child(even):hover { transform: scale(1.1) rotate(-5deg); }
+.icon { font-size: 2.5rem; margin-bottom: 0.5rem; transition: transform 0.3s; }
+.skill:hover .icon { transform: rotateY(360deg); }
+
+/* PROJECTS GRID & TRANSITIONS */
+#projects { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 1.5rem; }
+#projects h2 { grid-column: 1 / -1; }
+.project:first-of-type { grid-column: span 2; }
+.project { margin-bottom: 0; background: #f7fafc; padding: 1rem; border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; gap: 0.75rem; }
+.project img { width: 100%; height: auto; border-radius: 5px; transition: all 0.3s; }
+.project:hover img { transform: scale(1.05); opacity: 0.9; }
+.project h3 { color: #5a67d8; }
+
+.job { margin-bottom: 1.5rem; padding: 1rem; background: #f7fafc; border-radius: 5px; border-left: 4px solid #5a67d8; }
+.company { color: #666; font-size: 0.9rem; }
+
+/* FIXED FOOTER */
+footer { position: fixed; left: 0; bottom: 0; width: 100%; background: #5a67d8; color: white; min-height: 52px; display: flex; justify-content: center; align-items: center; flex-shrink: 0; z-index: 100; }
+
+/* RESPONSIVE - 3 BREAKPOINTS */
+@media (max-width: 1024px) {
+    header h1 { font-size: 1.8rem; }
+    .container { gap: 1.5rem; }
+    .project:first-of-type { grid-column: auto; }
+}
+
+@media (max-width: 768px) {
+    body { padding-top: 115px; }
+    .container { flex-direction: column; }
+    .nav { flex-direction: row; justify-content: space-around; }
+    .nav a:hover { transform: translateY(-3px); }
+    .project img { width: 100%; height: auto; margin-bottom: 0; }
+    .skills { grid-template-columns: repeat(2, 1fr); }
+    .skill:first-child { grid-column: auto; }
+}
+
+@media (max-width: 480px) {
+    header h1 { font-size: 1.5rem; }
+    section { padding: 1.5rem; }
+    .nav { flex-direction: column; gap: 0; }
+    .nav a { padding: 0.6rem; font-size: 0.9rem; }
+    .skills { grid-template-columns: 1fr; }
+    .skill:hover { transform: scale(1.05) rotate(3deg); }
+    .skill:nth-child(even):hover { transform: scale(1.05) rotate(-3deg); }
+    .download-btn { width: 100%; }
+}
